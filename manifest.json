@@ -1,0 +1,55 @@
+{
+  "manifest_version": 2,
+  "name": "Keepa Batch Variation Tracker",
+  "version": "0.1.0",
+  "description": "Batch-create Keepa price watches for selected Amazon variations.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "keepa-batch-variation-tracker@example.local",
+      "strict_min_version": "109.0"
+    }
+  },
+  "permissions": [
+    "tabs",
+    "https://*.amazon.com/*",
+    "https://www.amazon.com/*",
+    "https://smile.amazon.com/*",
+    "https://keepa.com/*",
+    "https://*.keepa.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "src/background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.amazon.com/*",
+        "https://www.amazon.com/*",
+        "https://smile.amazon.com/*"
+      ],
+      "js": [
+        "src/amazon-content.js"
+      ],
+      "css": [
+        "src/amazon-panel.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://keepa.com/*",
+        "https://*.keepa.com/*"
+      ],
+      "js": [
+        "src/keepa-content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    "src/keepa-page-bridge.js"
+  ]
+}
