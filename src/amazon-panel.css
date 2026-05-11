@@ -373,6 +373,8 @@
 
 .kh-matrix-wrap {
   overflow: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
 }
 
 .kh-matrix-grid {
@@ -412,7 +414,8 @@
 .kh-matrix-col-head,
 .kh-matrix-row-head,
 .kh-matrix-cell,
-.kh-matrix-chip {
+.kh-matrix-chip,
+.kh-axis-chip {
   cursor: pointer;
 }
 
@@ -475,7 +478,8 @@
 .kh-matrix-cell:hover:not(:disabled),
 .kh-matrix-row-head:hover,
 .kh-matrix-col-head:hover,
-.kh-matrix-chip:hover {
+.kh-matrix-chip:hover,
+.kh-axis-chip:hover {
   background: #eef7fb;
 }
 
@@ -498,6 +502,42 @@
 .kh-matrix-price {
   color: #4f5f72;
   font-size: 11px;
+}
+
+.kh-matrix-axis {
+  background: #fff;
+  border-bottom: 1px solid #d9e0e8;
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+.kh-axis-label {
+  color: #3b4a5c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.kh-axis-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kh-axis-chip {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #b9c5d2;
+  border-radius: 5px;
+  color: #18202a;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 700;
+  gap: 5px;
+  min-height: 30px;
+  min-width: 44px;
+  justify-content: center;
+  padding: 5px 8px;
 }
 
 .kh-matrix-chip-grid {

@@ -1060,7 +1060,25 @@ function renderOneDimensionMatrix(container, dimension) {
 function renderTwoDimensionMatrix(container, rowDimension, columnDimension) {
   const rowValues = getOptionValues(rowDimension);
   const columnValues = getOptionValues(columnDimension);
-  const gridColumns = `minmax(140px, 1.3fr) repeat(${columnValues.length}, minmax(74px, 1fr))`;
+  const gridColumns = `minmax(220px, 260px) repeat(${columnValues.length}, 74px)`;
+  const columnActions = columnValues
+    .map((value) => {
+      const asins = rowValues
+        .flatMap((rowValue) => getCellVariations(rowDimension, rowValue, columnDimension, value))
+        .map((variation) => variation.asin);
+      const selected = asins.length && asins.every((asin) => state.selected.has(asin));
+      const mixed = asins.length && !selected && asins.some((asin) => state.selected.has(asin));
+      return `
+        <button type="button"
+          class="kh-axis-chip${selected ? " kh-matrix-selected" : ""}${mixed ? " kh-matrix-mixed" : ""}"
+          data-kh-cell-asins="${escapeHtml(asins.join(","))}"
+          title="Select ${escapeHtml(columnDimension)} ${escapeHtml(value)}">
+          <span>${escapeHtml(value)}</span>
+          ${asins.length > 1 ? `<span class="kh-option-count">${asins.length}</span>` : ""}
+        </button>
+      `;
+    })
+    .join("");
   const headerCells = columnValues
     .map((value) => {
       const asins = rowValues
@@ -1129,6 +1147,10 @@ function renderTwoDimensionMatrix(container, rowDimension, columnDimension) {
       <div class="kh-matrix-heading">
         <h3>${escapeHtml(rowDimension)} x ${escapeHtml(columnDimension)}</h3>
         <span class="kh-matrix-hint">Click a cell to include or exclude that exact combination.</span>
+      </div>
+      <div class="kh-matrix-axis">
+        <div class="kh-axis-label">${escapeHtml(columnDimension)}</div>
+        <div class="kh-axis-chip-grid">${columnActions}</div>
       </div>
       <div class="kh-matrix-wrap">
         <div class="kh-matrix-grid" style="grid-template-columns:${escapeHtml(gridColumns)}">
